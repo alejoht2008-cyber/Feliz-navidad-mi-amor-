@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, My Love!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Dancing Script y Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-chocolate: #4e2a17;
+            --bg-chocolate-dark: #381d0f;
+            --cream: #f7eedf;
+            --gold: #e5c387;
+            --gold-light: #f3dfb8;
+            --terracotta: #8f3426;
+            --rose-red: #b5332a;
+        }
+
+        body {
+            background-color: var(--bg-chocolate);
+            background-image: radial-gradient(circle at center, #5c331d 0%, #3d2011 100%);
+            color: var(--cream);
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-sans-clean {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Canvas de nieve de fondo */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Sistema de pantallas (slides) */
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem 4rem 1.25rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.98);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), 
+                        visibility 0.65s;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        /* Animación de latido / rebote para la caja de regalo */
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.03); }
+        }
+        .gift-box-btn {
+            animation: gentleBounce 3.2s ease-in-out infinite;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+        }
+        .gift-box-btn:hover {
+            animation-play-state: paused;
+            transform: scale(1.08) rotate(-2deg);
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.45));
+        }
+
+        /* Efectos hover para los iconos del menú de regalos */
+        .menu-gift-item {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+            cursor: pointer;
+        }
+        .menu-gift-item:hover {
+            transform: translateY(-10px) scale(1.06);
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+        }
+
+        /* Animación de giro para el disco de vinilo */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinVinyl 10s linear infinite;
+        }
+
+        /* Animación de destellos dorados */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .sparkle-1 { animation: twinkle 2.4s ease-in-out infinite; }
+        .sparkle-2 { animation: twinkle 3.1s ease-in-out infinite 0.7s; }
+        .sparkle-3 { animation: twinkle 2.8s ease-in-out infinite 1.3s; }
+
+        /* Estrella del árbol */
+        @keyframes starGlow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(243, 223, 184, 0.7)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 18px rgba(243, 223, 184, 1)); transform: scale(1.1); }
+        }
+        .tree-star {
+            animation: starGlow 2.5s ease-in-out infinite;
+        }
+
+        /* Polaroid Card */
+        .polaroid {
+            background: #fdfbf7;
+            padding: 8px 8px 22px 8px;
+            border-radius: 3px;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
+            transition: transform 0.35s ease, z-index 0.1s;
+        }
+        .polaroid:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            z-index: 30;
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Mini Polaroids del Árbol */
+        .tree-polaroid {
+            background: #fdfbf7;
+            padding: 3px 3px 9px 3px;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease;
+        }
+        .tree-polaroid:hover {
+            transform: scale(1.35) !important;
+            z-index: 40;
+        }
+
+        /* Botones sutiles y elegantes */
+        .btn-nav {
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(229, 195, 135, 0.4);
+            background: rgba(56, 29, 15, 0.45);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .btn-nav:hover {
+            background: rgba(229, 195, 135, 0.2);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* Barra de progreso inferior */
+        .progress-track {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            z-index: 50;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 14.28%;
+            background: linear-gradient(90deg, #c9a05d, #f3dfb8);
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 10px rgba(243, 223, 184, 0.6);
+        }
+
+        /* Ocultar scrollbar estética */
+        .slide::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: rgba(229, 195, 135, 0.3);
+            border-radius: 4px;
+        }
+
+        /* ==========================================
+           EFECTO 3D DE VOLTEO DE HOJA (SOLO LA CARTA)
+           ========================================== */
+        .letter-scene {
+            perspective: 1600px;
+            width: 100%;
+            position: relative;
+        }
+
+        .letter-book {
+            position: relative;
+            width: 100%;
+            min-height: 490px;
+            height: 520px;
+            transform-style: preserve-3d;
+        }
+
+        .letter-sheet {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.4s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .letter-sheet.flipped {
+            transform: rotateY(-180deg);
+            pointer-events: none;
+        }
+
+        .letter-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 0.375rem;
+            background-color: #fbf6ee;
+            background-image: linear-gradient(to right, rgba(160, 120, 80, 0.08) 0%, transparent 6%, transparent 98%, rgba(160, 120, 80, 0.05) 100%);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32), inset 0 0 24px rgba(216, 195, 165, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem 1.4rem 1.1rem 1.4rem;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .letter-book {
+                min-height: 465px;
+                height: 475px;
+            }
+            .letter-face {
+                padding: 2rem 2.25rem 1.35rem 2.25rem;
+            }
+        }
+
+        .letter-back {
+            transform: rotateY(180deg);
+            background-color: #f3e9d8;
+            background-image: linear-gradient(to left, rgba(160, 120, 80, 0.12) 0%, transparent 8%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-page-inner {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            flex: 1;
+        }
+
+        .letter-page-content {
+            overflow-y: auto;
+            flex: 1;
+            min-height: 0;
+            padding-right: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(143, 52, 38, 0.35) transparent;
+        }
+
+        .letter-page-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-page-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .letter-page-content::-webkit-scrollbar-thumb {
+            background: rgba(143, 52, 38, 0.32);
+            border-radius: 9999px;
+        }
+
+        /* ==========================================
+           ESTRELLITAS Y BRILLOS FLOTANTES EN LA CARTA
+           ========================================== */
+        @keyframes letterStarFloat {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(0.9) rotate(0deg);
+                opacity: 0.45;
+            }
+            35% {
+                transform: translate3d(4px, -9px, 0) scale(1.15) rotate(12deg);
+                opacity: 1;
+            }
+            70% {
+                transform: translate3d(-4px, -4px, 0) scale(0.98) rotate(-8deg);
+                opacity: 0.72;
+            }
+        }
+
+        @keyframes letterStarDrift {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) scale(0.85);
+                opacity: 0.35;
+            }
+            50% {
+                transform: translate3d(-6px, 8px, 0) scale(1.2);
+                opacity: 0.95;
+            }
+        }
+
+        .letter-sparkle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 25;
+            filter: drop-shadow(0 0 6px rgba(243, 223, 184, 0.85));
+            will-change: transform, opacity;
+        }
+        .letter-sparkle-a { animation: letterStarFloat 3.6s ease-in-out infinite; }
+        .letter-sparkle-b { animation: letterStarDrift 4.4s ease-in-out infinite 0.6s; }
+        .letter-sparkle-c { animation: letterStarFloat 3.1s ease-in-out infinite 1.2s; }
+        .letter-sparkle-d { animation: letterStarDrift 4.8s ease-in-out infinite 1.9s; }
+        .letter-sparkle-e { animation: letterStarFloat 3.9s ease-in-out infinite 0.9s; }
+
+        .letter-ctrl-btn {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            color: #7a3520;
+            background: rgba(229, 195, 135, 0.22);
+            border: 1px solid rgba(143, 52, 38, 0.25);
+            padding: 0.3rem 0.85rem;
+            border-radius: 9999px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .letter-ctrl-btn:hover:not(:disabled) {
+            background: rgba(143, 52, 38, 0.12);
+            border-color: #8f3426;
+            color: #4e2a17;
+        }
+        .letter-ctrl-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* ==========================================
+           DECORACIONES DORADAS GLOBALES (TODA LA PÁGINA)
+           ========================================== */
+        @keyframes ornamentSway {
+            0%, 100% { transform: rotate(-3.5deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+        @keyframes ornamentSwayReverse {
+            0%, 100% { transform: rotate(3deg); }
+            50% { transform: rotate(-3deg); }
+        }
+        .global-ornament {
+            transform-origin: top center;
+            will-change: transform;
+        }
+        .sway-slow { animation: ornamentSway 5.5s ease-in-out infinite; }
+        .sway-med { animation: ornamentSwayReverse 4.6s ease-in-out infinite 0.5s; }
+        .sway-fast { animation: ornamentSway 3.9s ease-in-out infinite 1.1s; }
+
+        @keyframes goldenDotTwinkle {
+            0%, 100% { opacity: 0.18; transform: scale(0.7); }
+            50% { opacity: 0.95; transform: scale(1.25); }
+        }
+        .global-dot {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #fff3d6 0%, #e5c387 55%, rgba(229,195,135,0) 100%);
+            box-shadow: 0 0 8px rgba(243, 223, 184, 0.75);
+            will-change: transform, opacity;
+        }
+        .dot-t1 { animation: goldenDotTwinkle 2.8s ease-in-out infinite; }
+        .dot-t2 { animation: goldenDotTwinkle 3.6s ease-in-out infinite 0.8s; }
+        .dot-t3 { animation: goldenDotTwinkle 4.2s ease-in-out infinite 1.5s; }
+        .dot-t4 { animation: goldenDotTwinkle 3.1s ease-in-out infinite 2.1s; }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas para la nieve y partículas doradas cayendo suavemente -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Capa global fija de decoraciones navideñas doradas (no bloquea clics ni scroll) -->
+    <div id="global-gold-decor" class="fixed inset-0 pointer-events-none overflow-hidden z-[3]" aria-hidden="true">
+        <!-- Bolas navideñas doradas colgantes (Esquina superior izquierda) -->
+        <svg class="global-ornament sway-slow absolute top-0 left-2 sm:left-8 w-10 sm:w-14 h-auto opacity-85" viewBox="0 0 50 130" fill="none">
+            <line x1="25" y1="0" x2="25" y2="78" stroke="#e5c387" stroke-width="1.2" opacity="0.85"/>
+            <rect x="20" y="75" width="10" height="7" rx="1.5" fill="#e5c387"/>
+            <circle cx="25" cy="96" r="15" stroke="#f3dfb8" stroke-width="1.3" fill="rgba(229,195,135,0.16)"/>
+            <path d="M12 96 Q25 104 38 96" stroke="#f3dfb8" stroke-width="1" opacity="0.8"/>
+            <circle cx="20" cy="90" r="2.2" fill="#fff3d6" opacity="0.75"/>
+        </svg>
+        <svg class="global-ornament sway-med absolute top-0 left-12 sm:left-24 w-8 sm:w-11 h-auto opacity-75 hidden sm:block" viewBox="0 0 40 95" fill="none">
+            <line x1="20" y1="0" x2="20" y2="54" stroke="#e5c387" stroke-width="1" opacity="0.8"/>
+            <rect x="16" y="51" width="8" height="5" rx="1" fill="#e5c387"/>
+            <circle cx="20" cy="68" r="11.5" stroke="#e5c387" stroke-width="1.2" stroke-dasharray="2 2" fill="rgba(243,223,184,0.12)"/>
+            <circle cx="16.5" cy="64" r="1.8" fill="#fff3d6" opacity="0.7"/>
+        </svg>
+
+        <!-- Bolas navideñas doradas colgantes (Esquina superior derecha) -->
+        <svg class="global-ornament sway-med absolute top-0 right-2 sm:right-8 w-10 sm:w-14 h-auto opacity-85" viewBox="0 0 50 120" fill="none">
+            <line x1="25" y1="0" x2="25" y2="66" stroke="#e5c387" stroke-width="1.2" opacity="0.85"/>
+            <rect x="20" y="63" width="10" height="7" rx="1.5" fill="#e5c387"/>
+            <circle cx="25" cy="84" r="14.5" stroke="#f3dfb8" stroke-width="1.3" fill="rgba(229,195,135,0.18)"/>
+            <path d="M13 80 Q25 89 37 80 M13 88 Q25 97 37 88" stroke="#f3dfb8" stroke-width="0.9" opacity="0.75"/>
+            <circle cx="20" cy="78" r="2" fill="#fff3d6" opacity="0.8"/>
+        </svg>
+        <svg class="global-ornament sway-fast absolute top-0 right-14 sm:right-24 w-7 sm:w-10 h-auto opacity-75" viewBox="0 0 40 105" fill="none">
+            <line x1="20" y1="0" x2="20" y2="62" stroke="#e5c387" stroke-width="1" opacity="0.8"/>
+            <rect x="16" y="59" width="8" height="5" rx="1" fill="#e5c387"/>
+            <polygon points="20,66 22.8,74 31,74 24.4,79 26.9,87 20,82 13.1,87 15.6,79 9,74 17.2,74" stroke="#f3dfb8" stroke-width="1.1" fill="rgba(243,223,184,0.2)"/>
+        </svg>
+
+        <!-- Estrellas doradas de 4 puntas en movimiento por toda la pantalla -->
+        <svg class="letter-sparkle letter-sparkle-a top-[16%] left-[12%] w-5 h-5 sm:w-6 sm:h-6 opacity-75" viewBox="0 0 24 24" fill="none">
+            <path d="M12 1L14.3 9.2L22.5 11.5L14.3 13.8L12 22L9.7 13.8L1.5 11.5L9.7 9.2L12 1Z" fill="#f3dfb8"/>
+        </svg>
+        <svg class="letter-sparkle letter-sparkle-b top-[24%] right-[14%] w-4 h-4 sm:w-5 sm:h-5 opacity-70" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14 9.5L21.5 11.5L14 13.5L12 21L10 13.5L2.5 11.5L10 9.5L12 2Z" fill="#e5c387"/>
+        </svg>
+        <svg class="letter-sparkle letter-sparkle-c top-[46%] left-[5%] w-5 h-5 sm:w-6 sm:h-6 opacity-65" viewBox="0 0 24 24" fill="none">
+            <path d="M12 1L14.2 9.3L22.5 11.5L14.2 13.7L12 22L9.8 13.7L1.5 11.5L9.8 9.3L12 1Z" fill="#f3dfb8"/>
+        </svg>
+        <svg class="letter-sparkle letter-sparkle-d top-[54%] right-[6%] w-4 h-4 sm:w-6 sm:h-6 opacity-70" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L13.8 9.8L21.5 12L13.8 14.2L12 22L10.2 14.2L2.5 12L10.2 9.8L12 2Z" fill="#e5c387"/>
+        </svg>
+        <svg class="letter-sparkle letter-sparkle-e bottom-[22%] left-[10%] w-4 h-4 sm:w-5 sm:h-5 opacity-75" viewBox="0 0 24 24" fill="none">
+            <path d="M12 1L14.3 9.2L22.5 11.5L14.3 13.8L12 22L9.7 13.8L1.5 11.5L9.7 9.2L12 1Z" fill="#f3dfb8"/>
+        </svg>
+        <svg class="letter-sparkle letter-sparkle-a bottom-[18%] right-[12%] w-5 h-5 sm:w-6 sm:h-6 opacity-70" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14 9.5L21.5 11.5L14 13.5L12 21L10 13.5L2.5 11.5L10 9.5L12 2Z" fill="#e5c387"/>
+        </svg>
+
+        <!-- Punticos brillantes / bokeh dorado sutil repartidos por el viewport -->
+        <span class="global-dot dot-t1 w-2 h-2 top-[12%] left-[28%]"></span>
+        <span class="global-dot dot-t2 w-1.5 h-1.5 top-[19%] right-[26%]"></span>
+        <span class="global-dot dot-t3 w-2.5 h-2.5 top-[34%] left-[8%]"></span>
+        <span class="global-dot dot-t4 w-1.5 h-1.5 top-[39%] right-[9%]"></span>
+        <span class="global-dot dot-t2 w-2 h-2 bottom-[32%] left-[18%]"></span>
+        <span class="global-dot dot-t1 w-1.5 h-1.5 bottom-[28%] right-[20%]"></span>
+        <span class="global-dot dot-t3 w-2 h-2 bottom-[11%] left-[36%]"></span>
+        <span class="global-dot dot-t4 w-2.5 h-2.5 bottom-[14%] right-[34%]"></span>
+        <span class="global-dot dot-t1 w-1.5 h-1.5 top-[68%] left-[4%]"></span>
+        <span class="global-dot dot-t2 w-2 h-2 top-[72%] right-[5%]"></span>
+    </div>
+
+    <!-- ==========================================
+         PANTALLA 1: INICIO (GIFT BOX)
+         ========================================== -->
+    <section id="slide-1" class="slide active">
+        <!-- Adornos colgantes en esquina superior izquierda -->
+        <svg class="fixed top-0 left-3 sm:left-8 w-28 sm:w-44 h-auto opacity-80 pointer-events-none" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="25" y1="0" x2="25" y2="75" stroke="#e5c387" stroke-width="1"/>
+            <circle cx="25" cy="87" r="12" stroke="#f7eedf" stroke-width="1.2"/>
+            <path d="M21 75h8v3h-8z" fill="#e5c387"/>
+            <line x1="65" y1="0" x2="65" y2="110" stroke="#e5c387" stroke-width="1"/>
+            <polygon points="65,110 68,119 77,119 70,124 73,133 65,127 57,133 60,124 53,119 62,119" stroke="#f7eedf" stroke-width="1.2" fill="none"/>
+            <line x1="110" y1="0" x2="110" y2="60" stroke="#e5c387" stroke-width="1"/>
+            <circle cx="110" cy="70" r="10" stroke="#e5c387" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <line x1="145" y1="0" x2="145" y2="95" stroke="#e5c387" stroke-width="0.8"/>
+            <circle cx="145" cy="100" r="5" fill="#f7eedf" opacity="0.6"/>
+        </svg>
+
+        <!-- Silueta minimalista de árbol en esquina inferior derecha -->
+        <svg class="fixed bottom-4 right-3 sm:right-8 w-28 sm:w-40 h-auto opacity-65 pointer-events-none" viewBox="0 0 150 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M75 15 L45 65 L60 65 L35 110 L55 110 L25 155 L125 155 L95 110 L115 110 L90 65 L105 65 Z" stroke="#e5c387" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="67" y="155" width="16" height="18" stroke="#e5c387" stroke-width="1.5"/>
+            <circle cx="75" cy="15" r="3" fill="#f3dfb8"/>
+            <circle cx="52" cy="85" r="2" fill="#f7eedf"/>
+            <circle cx="98" cy="128" r="2.2" fill="#f7eedf"/>
+            <circle cx="62" cy="138" r="1.8" fill="#e5c387"/>
+            <circle cx="88" cy="95" r="1.8" fill="#e5c387"/>
+        </svg>
+
+        <div class="text-center max-w-lg mx-auto relative z-10">
+            <h1 class="font-script text-5xl sm:text-7xl text-[#f7eedf] drop-shadow-md mb-8 tracking-wide">
+                Merry Christmas, My Love!
+            </h1>
+
+            <!-- Caja de regalo interactiva en SVG -->
+            <button onclick="goToSlide(2)" class="gift-box-btn focus:outline-none mx-auto block" aria-label="Abrir regalo">
+                <svg class="w-48 h-48 sm:w-60 sm:h-60" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sombra base -->
+                    <ellipse cx="110" cy="195" rx="68" ry="12" fill="rgba(0,0,0,0.35)"/>
+                    <!-- Cuerpo de la caja -->
+                    <rect x="45" y="95" width="130" height="98" rx="4" fill="#8c3225"/>
+                    <rect x="45" y="95" width="65" height="98" rx="4" fill="#9e3b2c"/>
+                    <!-- Sombra debajo de la tapa -->
+                    <rect x="45" y="95" width="130" height="12" fill="rgba(0,0,0,0.18)"/>
+                    <!-- Tapa de la caja -->
+                    <rect x="38" y="68" width="144" height="32" rx="4" fill="#a84131"/>
+                    <rect x="38" y="68" width="72" height="32" rx="4" fill="#ba4b3a"/>
+                    <!-- Cinta vertical crema -->
+                    <rect x="97" y="68" width="26" height="125" fill="#f3e5d0"/>
+                    <rect x="110" y="68" width="13" height="125" fill="#e5d2b5"/>
+                    <!-- Cinta horizontal crema -->
+                    <rect x="45" y="135" width="130" height="20" fill="#f3e5d0" opacity="0.9"/>
+                    <!-- Lazo superior -->
+                    <path d="M110 68 C85 30, 48 35, 58 62 C65 78, 95 72, 110 68 Z" fill="#f7eedf" stroke="#d8c3a5" stroke-width="1.5"/>
+                    <path d="M110 68 C135 30, 172 35, 162 62 C155 78, 125 72, 110 68 Z" fill="#e8d8be" stroke="#d8c3a5" stroke-width="1.5"/>
+                    <!-- Detalles internos del moño -->
+                    <path d="M105 64 C90 42, 68 45, 70 59" stroke="#d8c3a5" stroke-width="1.5" fill="none"/>
+                    <path d="M115 64 C130 42, 152 45, 150 59" stroke="#c9b18e" stroke-width="1.5" fill="none"/>
+                    <!-- Nudo central -->
+                    <rect x="98" y="56" width="24" height="18" rx="6" fill="#fcf7ee" stroke="#d8c3a5" stroke-width="1.5"/>
+                </svg>
+            </button>
+
+            <p class="font-serif-elegant italic text-[#e5c387] text-sm sm:text-base mt-6 tracking-wide animate-pulse">
+                Toca la caja de regalo para abrir tus sorpresas
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 2: MENÚ DE REGALOS
+         ========================================== -->
+    <section id="slide-2" class="slide">
+        <div class="text-center max-w-3xl mx-auto w-full">
+            <h2 class="font-script text-4xl sm:text-6xl text-[#f7eedf] mb-12 drop-shadow-md">
+                Regalos de Navidad para ti
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 items-center justify-items-center mb-12">
+                <!-- Opción 1: Carta (Sobre con sello de cera) -->
+                <button onclick="goToSlide(3)" class="menu-gift-item flex flex-col items-center focus:outline-none group">
+                    <svg class="w-32 h-28 sm:w-36 sm:h-32" viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="15" y="25" width="120" height="80" rx="6" fill="#f3e6d3" transform="rotate(-4 75 65)"/>
+                        <path d="M15 28 L75 72 L135 28" stroke="#d8c3a5" stroke-width="2" fill="#e8d6bc" transform="rotate(-4 75 65)"/>
+                        <path d="M15 102 L58 62 M135 102 L92 62" stroke="#d8c3a5" stroke-width="1.5" transform="rotate(-4 75 65)"/>
+                        <!-- Sello de cera rojo -->
+                        <circle cx="75" cy="68" r="13" fill="#9e2a2b"/>
+                        <circle cx="75" cy="68" r="9.5" stroke="#c94a4b" stroke-width="1.2" fill="none"/>
+                        <path d="M75 72 C75 72 69 68 69 64.5 C69 62.5 71 61.5 72.5 62.5 C74 63.5 75 65 75 65 C75 65 76 63.5 77.5 62.5 C79 61.5 81 62.5 81 64.5 C81 68 75 72 75 72 Z" fill="#f7eedf"/>
+                    </svg>
+                    <span class="font-serif-elegant text-[#f7eedf] mt-3 text-lg group-hover:text-[#e5c387] transition-colors">Carta</span>
+                </button>
+
+                <!-- Opción 2: Recuerdos (Osito de peluche tierno) -->
+                <button onclick="goToSlide(4)" class="menu-gift-item flex flex-col items-center focus:outline-none group">
+                    <svg class="w-32 h-28 sm:w-36 sm:h-32" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Orejas -->
+                        <circle cx="46" cy="40" r="14" fill="#c29b79"/>
+                        <circle cx="46" cy="40" r="7.5" fill="#e5c7b2"/>
+                        <circle cx="94" cy="40" r="14" fill="#c29b79"/>
+                        <circle cx="94" cy="40" r="7.5" fill="#e5c7b2"/>
+                        <!-- Cuerpo -->
+                        <ellipse cx="70" cy="96" rx="28" ry="30" fill="#c29b79"/>
+                        <ellipse cx="70" cy="98" rx="16" ry="18" fill="#dfc4ac"/>
+                        <!-- Patitas -->
+                        <ellipse cx="47" cy="116" rx="12" ry="10" fill="#b38c6a"/>
+                        <ellipse cx="93" cy="116" rx="12" ry="10" fill="#b38c6a"/>
+                        <!-- Cabeza -->
+                        <circle cx="70" cy="58" r="28" fill="#c9a280"/>
+                        <!-- Hocico -->
+                        <ellipse cx="70" cy="66" rx="11" ry="8.5" fill="#f0dfd0"/>
+                        <ellipse cx="70" cy="63" rx="4" ry="3" fill="#4e2a17"/>
+                        <path d="M66 68 Q70 72 74 68" stroke="#4e2a17" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Ojos y rubor -->
+                        <circle cx="59" cy="55" r="3" fill="#3a2012"/>
+                        <circle cx="81" cy="55" r="3" fill="#3a2012"/>
+                        <circle cx="53" cy="62" r="4" fill="#e89c9e" opacity="0.5"/>
+                        <circle cx="87" cy="62" r="4" fill="#e89c9e" opacity="0.5"/>
+                        <!-- Regalito rosa sostenido -->
+                        <rect x="54" y="88" width="32" height="26" rx="3" fill="#d98a96"/>
+                        <rect x="67" y="88" width="6" height="26" fill="#f7eedf"/>
+                        <rect x="54" y="98" width="32" height="6" fill="#f7eedf"/>
+                        <path d="M70 88 C63 80, 56 84, 62 88 Z" fill="#f7eedf"/>
+                        <path d="M70 88 C77 80, 84 84, 78 88 Z" fill="#f7eedf"/>
+                        <!-- Bracitos -->
+                        <ellipse cx="47" cy="96" rx="10" ry="8" fill="#c9a280" transform="rotate(-15 47 96)"/>
+                        <ellipse cx="93" cy="96" rx="10" ry="8" fill="#c9a280" transform="rotate(15 93 96)"/>
+                    </svg>
+                    <span class="font-serif-elegant text-[#f7eedf] mt-3 text-lg group-hover:text-[#e5c387] transition-colors">Recuerdos</span>
+                </button>
+
+                <!-- Opción 3: Flores (Ramo de rosas rojas) -->
+                <button onclick="goToSlide(5)" class="menu-gift-item flex flex-col items-center focus:outline-none group">
+                    <svg class="w-32 h-28 sm:w-36 sm:h-32" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Papel kraft trasero -->
+                        <polygon points="70,122 28,45 70,30 112,45" fill="#c79e79"/>
+                        <!-- Hojas verdes -->
+                        <ellipse cx="48" cy="48" rx="10" ry="16" fill="#4f6d4a" transform="rotate(-35 48 48)"/>
+                        <ellipse cx="92" cy="48" rx="10" ry="16" fill="#4f6d4a" transform="rotate(35 92 48)"/>
+                        <!-- Rosas rojas -->
+                        <circle cx="56" cy="44" r="13" fill="#b5332a"/>
+                        <circle cx="56" cy="44" r="7" fill="#d1493f"/>
+                        <circle cx="84" cy="44" r="13" fill="#a82c24"/>
+                        <circle cx="84" cy="44" r="7" fill="#cc4339"/>
+                        <circle cx="70" cy="34" r="14" fill="#c43a31"/>
+                        <circle cx="70" cy="34" r="7.5" fill="#e0564c"/>
+                        <circle cx="70" cy="52" r="13" fill="#9e2a2b"/>
+                        <circle cx="70" cy="52" r="7" fill="#bd3d34"/>
+                        <!-- Papel kraft frontal envolviendo -->
+                        <polygon points="70,125 38,56 70,74 102,56" fill="#d9b38c"/>
+                        <polygon points="70,125 46,60 70,76" fill="#cfa47a"/>
+                        <!-- Lazo crema -->
+                        <rect x="61" y="88" width="18" height="8" rx="2" fill="#f3e5d0"/>
+                        <path d="M70 92 C55 82, 48 96, 62 94 Z" fill="#f7eedf"/>
+                        <path d="M70 92 C85 82, 92 96, 78 94 Z" fill="#f7eedf"/>
+                        <path d="M67 96 L59 114 L64 113 L70 96 Z" fill="#e8d6bc"/>
+                        <path d="M73 96 L81 114 L76 113 L70 96 Z" fill="#e8d6bc"/>
+                    </svg>
+                    <span class="font-serif-elegant text-[#f7eedf] mt-3 text-lg group-hover:text-[#e5c387] transition-colors">Flores</span>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="goToSlide(1)" class="btn-nav">← Inicio</button>
+                <button onclick="goToSlide(6)" class="btn-nav">Siguiente (Canción) →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 3: LA CARTA (MESSAGE)
+         ========================================== -->
+    <section id="slide-3" class="slide">
+        <div class="relative max-w-xl w-full mx-auto my-4">
+            <!-- Destellos y estrellitas doradas movibles alrededor de la carta -->
+            <svg class="letter-sparkle letter-sparkle-a -top-8 -left-4 sm:-left-9 w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none">
+                <path d="M12 1L14.3 9.2L22.5 11.5L14.3 13.8L12 22L9.7 13.8L1.5 11.5L9.7 9.2L12 1Z" fill="#f3dfb8"/>
+            </svg>
+            <svg class="letter-sparkle letter-sparkle-b top-14 -left-5 sm:-left-11 w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14 9.5L21.5 11.5L14 13.5L12 21L10 13.5L2.5 11.5L10 9.5L12 2Z" fill="#e5c387"/>
+            </svg>
+            <svg class="letter-sparkle letter-sparkle-c top-1/2 -left-4 sm:-left-10 w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="4.5" fill="#f7eedf"/>
+            </svg>
+            <svg class="letter-sparkle letter-sparkle-d -top-9 left-1/3 w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.8 9.8L21.5 12L13.8 14.2L12 22L10.2 14.2L2.5 12L10.2 9.8L12 2Z" fill="#f3dfb8"/>
+            </svg>
+            <svg class="letter-sparkle letter-sparkle-e top-16 -right-4 sm:-right-10 w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none">
+                <path d="M12 1L14.2 9.3L22.5 11.5L14.2 13.7L12 22L9.8 13.7L1.5 11.5L9.8 9.3L12 1Z" fill="#e5c387"/>
+            </svg>
+            <svg class="letter-sparkle letter-sparkle-a top-2/3 -right-5 sm:-right-11 w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14 9.6L21.5 11.5L14 13.4L12 21L10 13.4L2.5 11.5L10 9.6L12 2Z" fill="#f3dfb8"/>
+            </svg>
+            <svg class="letter-sparkle letter-sparkle-b bottom-14 -right-3 sm:-right-8 w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="4" fill="#f3dfb8"/>
+            </svg>
+            <svg class="letter-sparkle letter-sparkle-c -bottom-2 right-1/4 w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.8 9.8L21.5 12L13.8 14.2L12 22L10.2 14.2L2.5 12L10.2 9.8L12 2Z" fill="#e5c387"/>
+            </svg>
+
+            <!-- Hojas traseras decorativas ligeramente rotadas -->
+            <div class="absolute inset-0 bg-[#e6d5bc] rounded-md shadow-xl transform -rotate-2 translate-y-2 translate-x-1 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[#efe2ce] rounded-md shadow-lg transform rotate-1 pointer-events-none"></div>
+
+            <!-- Contenedor 3D del libro/hojas de la carta -->
+            <div class="relative z-10">
+                <!-- Lazo decorativo esquina superior derecha -->
+                <svg class="absolute -top-6 -right-4 sm:-right-5 w-16 h-16 drop-shadow-md z-30 pointer-events-none" viewBox="0 0 80 80" fill="none">
+                    <path d="M40 40 C22 15, 5 25, 18 42 C24 50, 35 45, 40 40 Z" fill="#b5332a"/>
+                    <path d="M40 40 C58 15, 75 25, 62 42 C56 50, 45 45, 40 40 Z" fill="#9e2a2b"/>
+                    <path d="M36 44 L24 68 L34 64 L40 44 Z" fill="#a82c24"/>
+                    <path d="M44 44 L56 68 L46 64 L40 44 Z" fill="#8c2324"/>
+                    <circle cx="40" cy="40" r="6" fill="#d1493f"/>
+                </svg>
+
+                <!-- Escena 3D de la carta -->
+                <div class="letter-scene">
+                    <div class="letter-book" id="letterBook">
+
+                        <!-- PÁGINA 1 -->
+                        <div class="letter-sheet" data-page="1" style="z-index: 6;" onclick="nextLetterPage()">
+                            <div class="letter-face text-[#4e2a17]">
+                                <div class="letter-page-inner">
+                                    <h2 class="font-script text-4xl sm:text-5xl text-[#7a3520] text-center mb-3 shrink-0">
+                                        Merry Christmas, Love!
+                                    </h2>
+                                    <div class="letter-page-content font-serif-elegant text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#5c3622] text-left">
+                                        <p>
+                                            Mi amor, esta Navidad lo único que deseo eres tú. Deseo todo aquello que viene por añadidura cuando tengo la dicha de estar a tu lado: la paz que me regalas, ese amor tan especial y maravilloso que me haces sentir, tus sentimientos tan hermosos, esa sonrisa que me cautivó desde el primer instante y esos ojitos preciosos que tanto amo, mirándome únicamente a mí. Deseo nuestro futuro por delante, esas manos tan bonitas que pronto volveré a tomar entre las mías, los besos más cálidos que cualquier brisa de verano y, sobre todas las cosas, tu corazón, porque no existe nada que desee más que seguir siendo el hombre de tu vida, tu compañero, tu apoyo y esa persona con la que quieras compartir cada uno de tus días.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-right text-[11px] font-sans-clean text-[#8f3426]/65 italic pt-2 shrink-0">
+                                    Toca la hoja para pasar →
+                                </div>
+                            </div>
+                            <div class="letter-face letter-back">
+                                <span class="font-script text-3xl text-[#7a3520]/25">Con todo mi amor</span>
+                            </div>
+                        </div>
+
+                        <!-- PÁGINA 2 -->
+                        <div class="letter-sheet" data-page="2" style="z-index: 5;" onclick="nextLetterPage()">
+                            <div class="letter-face text-[#4e2a17]">
+                                <div class="letter-page-inner">
+                                    <p class="font-script text-3xl text-[#7a3520] text-center mb-3 shrink-0">Para mi vida, Sara</p>
+                                    <div class="letter-page-content font-serif-elegant text-[13.5px] sm:text-[14.5px] leading-[1.65] text-[#5c3622] space-y-2.5 text-left">
+                                        <p>
+                                            Quiero permanecer a tu lado hasta que la vida nos separe y Dios nos reúna nuevamente allá en el cielo, donde podamos encontrarnos una vez más, esta vez para compartir la eternidad, con todos los ángeles como testigos de lo que fue nuestro amor: un amor verdadero, sincero y tan maravilloso que ni siquiera el tiempo ni la distancia pudieron apagarlo.
+                                        </p>
+                                        <p>
+                                            Quiero que sepas que te adoro, que te amo muchísimo más de lo que cualquier persona podría llegar a imaginar. Eres todo para mí, mi vida. Eres ese pedacito que le hacía falta a mi alma, esa parte de mí que llegó para completarme, para darle un sentido aún más bonito a mis días y para enseñarme lo inmensamente feliz que puedo llegar a ser cuando tengo tu amor. No sabes cuánto deseo tenerte a mi lado mil y una Navidades más, hasta el infinito y más allá de lo que las palabras puedan expresar.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-right text-[11px] font-sans-clean text-[#8f3426]/65 italic pt-2 shrink-0">
+                                    Toca la hoja para pasar →
+                                </div>
+                            </div>
+                            <div class="letter-face letter-back">
+                                <span class="font-script text-3xl text-[#7a3520]/25">Siempre tuyo</span>
+                            </div>
+                        </div>
+
+                        <!-- PÁGINA 3 -->
+                        <div class="letter-sheet" data-page="3" style="z-index: 4;" onclick="nextLetterPage()">
+                            <div class="letter-face text-[#4e2a17]">
+                                <div class="letter-page-inner">
+                                    <p class="font-script text-3xl text-[#7a3520] text-center mb-3 shrink-0">Mi mayor bendición</p>
+                                    <div class="letter-page-content font-serif-elegant text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#5c3622] text-left">
+                                        <p>
+                                            Eres la mujer más maravillosa que Dios pudo haber puesto en mi camino, y jamás dejaré de agradecerle por haberte cruzado en mi vida, por permitirme conocerte y, sobre todo, por regalarme la oportunidad de amarte y de descubrir contigo lo que verdaderamente significa el amor y la felicidad. Si hay algo que le pediría una y mil veces a Dios, sería que me permita seguir compartiendo mi vida contigo, que nos dé la oportunidad de crecer juntos, de superar cada obstáculo, de tomarnos de la mano en los momentos difíciles y de celebrar abrazados cada una de las bendiciones que lleguen a nuestras vidas.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-right text-[11px] font-sans-clean text-[#8f3426]/65 italic pt-2 shrink-0">
+                                    Toca la hoja para pasar →
+                                </div>
+                            </div>
+                            <div class="letter-face letter-back">
+                                <span class="font-script text-3xl text-[#7a3520]/25">Eres mi paz</span>
+                            </div>
+                        </div>
+
+                        <!-- PÁGINA 4 -->
+                        <div class="letter-sheet" data-page="4" style="z-index: 3;" onclick="nextLetterPage()">
+                            <div class="letter-face text-[#4e2a17]">
+                                <div class="letter-page-inner">
+                                    <p class="font-script text-3xl text-[#7a3520] text-center mb-3 shrink-0">Contigo todo es especial</p>
+                                    <div class="letter-page-content font-serif-elegant text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#5c3622] text-left">
+                                        <p>
+                                            Esta Navidad mi mayor deseo es que sea una de tantas que podamos compartir juntos. Sueño con todas esas Navidades que todavía nos esperan, con poder abrazarte, mirarte a los ojos, compartir momentos inolvidables, reírnos, disfrutar de las pequeñas cosas y valorar cada segundo de la dicha tan inmensa que significa tenernos el uno al otro. Porque, para mí, Sara, tú lo eres absolutamente todo. Estar contigo, incluso en los momentos más sencillos, es un sentimiento que me llena el corazón de amor, tranquilidad y una paz que jamás quisiera perder. No necesito nada extraordinario cuando te tengo a ti; tu compañía es suficiente para hacer que cualquier momento se convierta en algo especial.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-right text-[11px] font-sans-clean text-[#8f3426]/65 italic pt-2 shrink-0">
+                                    Toca la hoja para pasar →
+                                </div>
+                            </div>
+                            <div class="letter-face letter-back">
+                                <span class="font-script text-3xl text-[#7a3520]/25">Te amo, Sara</span>
+                            </div>
+                        </div>
+
+                        <!-- PÁGINA 5 -->
+                        <div class="letter-sheet" data-page="5" style="z-index: 2;" onclick="nextLetterPage()">
+                            <div class="letter-face text-[#4e2a17]">
+                                <div class="letter-page-inner">
+                                    <p class="font-script text-3xl text-[#7a3520] text-center mb-3 shrink-0">Por toda la eternidad</p>
+                                    <div class="letter-page-content font-serif-elegant text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#5c3622] text-left">
+                                        <p>
+                                            Deseo estar a tu lado y vivir contigo todo el tiempo que Dios y la vida me permitan. Quiero elegirte una y mil veces, seguir enamorándome de ti con cada amanecer, seguir descubriendo nuevas razones para amarte y construir contigo todos esos recuerdos que algún día miraremos con una sonrisa. Y si algún día la vida nos obliga a despedirnos, quiero que sepas que mi amor por ti no terminará ahí, porque incluso entonces te esperaré con toda mi alma y mi corazón, con los brazos abiertos allá en el cielo, anhelando el momento en el que el amor de mi vida vuelva a llegar para abrazarla y compartir juntos esa eternidad que tanto deseo a tu lado.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-right text-[11px] font-sans-clean text-[#8f3426]/65 italic pt-2 shrink-0">
+                                    Toca la hoja para pasar →
+                                </div>
+                            </div>
+                            <div class="letter-face letter-back">
+                                <span class="font-script text-3xl text-[#7a3520]/25">Por siempre</span>
+                            </div>
+                        </div>
+
+                        <!-- PÁGINA 6 (ÚLTIMA) -->
+                        <div class="letter-sheet" data-page="6" style="z-index: 1;">
+                            <div class="letter-face text-[#4e2a17]">
+                                <div class="letter-page-inner">
+                                    <p class="font-script text-3xl text-[#7a3520] text-center mb-3 shrink-0">Feliz Navidad, mi niña</p>
+                                    <div class="letter-page-content font-serif-elegant text-[13.5px] sm:text-[14.5px] leading-[1.62] text-[#5c3622] space-y-2.5 text-left">
+                                        <p>
+                                            Gracias por existir, por ser tú, por llegar a mi vida y por hacerme sentir un amor tan inmenso y bonito. Si pudiera pedir un solo regalo esta Navidad, pediría que la vida me siga concediendo el privilegio de llamarte mi amor, de tenerte a mi lado y de seguir escribiendo nuestra historia juntos.
+                                        </p>
+                                        <p>
+                                            Te adoroooooo, mi vida hermosa. Que esta Navidad sea una más de las muchísimas que nos esperan, porque mi mayor deseo no está debajo de un árbol ni envuelto en un regalo: está en ti, en tu sonrisa, en tus abrazos y en la dicha de poder amarte.
+                                        </p>
+                                        <p class="font-dancing text-[18px] sm:text-[20px] leading-snug text-[#8f3426] pt-1 text-center">
+                                            Feliz Navidad, mi niña preciosa. Te amo con todo lo que soy, con cada pedacito de mi alma y con un amor que deseo que nos acompañe para siempre. 💘🧸
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-right text-[11px] font-sans-clean text-[#8f3426]/65 italic pt-1 shrink-0">
+                                    Fin de la carta ♥
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Gatito tierno con gorro de Navidad en esquina inferior izquierda -->
+                <svg class="absolute -bottom-7 -left-5 w-16 h-16 sm:w-20 sm:h-20 drop-shadow-md z-30 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                    <!-- Cuerpo gatito -->
+                    <ellipse cx="50" cy="76" rx="22" ry="18" fill="#f2ece4"/>
+                    <!-- Cabeza -->
+                    <circle cx="50" cy="48" r="21" fill="#f7f3ed"/>
+                    <!-- Orejas -->
+                    <polygon points="32,37 36,18 47,30" fill="#f7f3ed"/>
+                    <polygon points="68,37 64,18 53,30" fill="#f7f3ed"/>
+                    <polygon points="35,34 37,23 44,30" fill="#e8b4b8"/>
+                    <polygon points="65,34 63,23 56,30" fill="#e8b4b8"/>
+                    <!-- Gorro de Navidad -->
+                    <path d="M32 34 C38 10, 68 8, 72 30 Z" fill="#b5332a"/>
+                    <path d="M68 20 C76 22, 82 28, 80 34" stroke="#b5332a" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="80" cy="34" r="5" fill="#fff"/>
+                    <rect x="30" y="30" width="40" height="8" rx="4" fill="#fff"/>
+                    <!-- Carita -->
+                    <circle cx="42" cy="48" r="2.6" fill="#4e2a17"/>
+                    <circle cx="58" cy="48" r="2.6" fill="#4e2a17"/>
+                    <polygon points="48,52 52,52 50,55" fill="#e89c9e"/>
+                    <path d="M46 57 Q50 60 54 57" stroke="#4e2a17" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+                    <circle cx="37" cy="53" r="3.5" fill="#f2b8bc" opacity="0.6"/>
+                    <circle cx="63" cy="53" r="3.5" fill="#f2b8bc" opacity="0.6"/>
+                </svg>
+
+                <!-- Controles discretos para pasar las páginas de la carta -->
+                <div class="flex items-center justify-center gap-4 mt-5 relative z-20">
+                    <button id="prevPageBtn" onclick="prevLetterPage()" class="letter-ctrl-btn bg-[#fbf6ee]/95" disabled>← Anterior</button>
+                    <span id="letterPageIndicator" class="font-serif-elegant text-sm text-[#e5c387] tracking-widest min-w-[52px] text-center">1 / 6</span>
+                    <button id="nextPageBtn" onclick="nextLetterPage()" class="letter-ctrl-btn bg-[#fbf6ee]/95">Siguiente →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 mt-6">
+            <button onclick="goToSlide(2)" class="btn-nav">← Volver a regalos</button>
+            <button onclick="goToSlide(4)" class="btn-nav">Siguiente →</button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 4: RECUERDOS (MEMORIES)
+         ========================================== -->
+    <section id="slide-4" class="slide">
+        <div class="text-center max-w-4xl mx-auto w-full">
+            <h2 class="font-script text-4xl sm:text-6xl text-[#f7eedf] mb-6 drop-shadow-md">
+                Merry Christmas!
+            </h2>
+
+            <!-- 4 Fotos estilo Polaroid (REEMPLAZA LOS SRC CON TUS PROPIAS FOTOS) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 px-2 my-6 items-center justify-items-center">
+                <div class="polaroid w-full max-w-[165px] transform -rotate-3">
+                    <img id="mem-img-1" src="https://placehold.co/300x340/5c331d/f7eedf?text=Foto+1" alt="Recuerdo 1" class="w-full h-36 sm:h-44 object-cover rounded-[2px]">
+                </div>
+                <div class="polaroid w-full max-w-[165px] transform rotate-2 sm:translate-y-3">
+                    <img id="mem-img-2" src="https://placehold.co/300x340/7a3e28/f7eedf?text=Foto+2" alt="Recuerdo 2" class="w-full h-36 sm:h-44 object-cover rounded-[2px]">
+                </div>
+                <div class="polaroid w-full max-w-[165px] transform -rotate-2">
+                    <img id="mem-img-3" src="https://placehold.co/300x340/633520/f7eedf?text=Foto+3" alt="Recuerdo 3" class="w-full h-36 sm:h-44 object-cover rounded-[2px]">
+                </div>
+                <div class="polaroid w-full max-w-[165px] transform rotate-3 sm:translate-y-2">
+                    <img id="mem-img-4" src="https://placehold.co/300x340/85442b/f7eedf?text=Foto+4" alt="Recuerdo 4" class="w-full h-36 sm:h-44 object-cover rounded-[2px]">
+                </div>
+            </div>
+
+            <!-- Botón discreto para subir tus propias fotos y previsualizarlas en vivo -->
+            <div class="mb-5">
+                <label for="upload-memories" class="inline-flex items-center gap-2 text-xs font-sans-clean text-[#e5c387] border border-[#e5c387]/40 rounded-full px-3.5 py-1.5 cursor-pointer hover:bg-[#e5c387]/15 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Subir mis fotos (opcional)
+                </label>
+                <input id="upload-memories" type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)">
+            </div>
+
+            <p class="font-serif-elegant text-sm sm:text-base text-[#f7eedf]/90 max-w-xl mx-auto leading-relaxed mb-8 px-2">
+                Si hay algo que deseo esta Navidad, es más tiempo contigo. La Paz, los abrazos cálidos, esos besos sencillamente perfectos y esos momentos hermosos de nuestra relación que se queden por siempre en nuestra memoria.
+            </p>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="goToSlide(2)" class="btn-nav">← Volver a regalos</button>
+                <button onclick="goToSlide(5)" class="btn-nav">Siguiente →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 5: FLORES (FLOWERS)
+         ========================================== -->
+    <section id="slide-5" class="slide">
+        <div class="text-center max-w-xl mx-auto w-full">
+            <h2 class="font-script text-4xl sm:text-5xl text-[#f7eedf] mb-4 drop-shadow-md">
+                enviándote flores de Navidad
+            </h2>
+
+            <!-- Ramo grande de rosas rojas con destellos dorados -->
+            <div class="relative flex justify-center my-4">
+                <svg class="w-60 h-60 sm:w-72 sm:h-72 drop-shadow-2xl" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Destellos dorados animados -->
+                    <path class="sparkle-1" d="M35 65 L38 75 L48 78 L38 81 L35 91 L32 81 L22 78 L32 75 Z" fill="#f3dfb8"/>
+                    <path class="sparkle-2" d="M200 50 L202 58 L210 60 L202 62 L200 70 L198 62 L190 60 L198 58 Z" fill="#f3dfb8"/>
+                    <path class="sparkle-3" d="M192 140 L195 147 L202 149 L195 151 L192 158 L189 151 L182 149 L189 147 Z" fill="#e5c387"/>
+                    <circle class="sparkle-2" cx="48" cy="145" r="3" fill="#f3dfb8"/>
+
+                    <!-- Papel kraft trasero -->
+                    <polygon points="120,210 42,72 120,42 198,72" fill="#ba8e67"/>
+                    <polygon points="120,210 58,64 120,48" fill="#c99f77"/>
+                    <!-- Hojas verdes -->
+                    <ellipse cx="75" cy="78" rx="14" ry="26" fill="#466341" transform="rotate(-38 75 78)"/>
+                    <ellipse cx="165" cy="78" rx="14" ry="26" fill="#466341" transform="rotate(38 165 78)"/>
+                    <ellipse cx="120" cy="52" rx="12" ry="24" fill="#52734c"/>
+
+                    <!-- Rosas rojas detalladas -->
+                    <g>
+                        <circle cx="88" cy="80" r="20" fill="#a82c24"/>
+                        <circle cx="88" cy="80" r="12" fill="#c93e35"/>
+                        <path d="M82 78 Q88 70 94 78 Q88 86 82 78 Z" fill="#e35b52"/>
+                    </g>
+                    <g>
+                        <circle cx="152" cy="80" r="20" fill="#9e2a2b"/>
+                        <circle cx="152" cy="80" r="12" fill="#c23830"/>
+                        <path d="M146 78 Q152 70 158 78 Q152 86 146 78 Z" fill="#e0534a"/>
+                    </g>
+                    <g>
+                        <circle cx="120" cy="60" r="22" fill="#b5332a"/>
+                        <circle cx="120" cy="60" r="13" fill="#d94a41"/>
+                        <path d="M113 58 Q120 49 127 58 Q120 67 113 58 Z" fill="#ed6d64"/>
+                    </g>
+                    <g>
+                        <circle cx="102" cy="100" r="20" fill="#bd3930"/>
+                        <circle cx="102" cy="100" r="11" fill="#de5249"/>
+                    </g>
+                    <g>
+                        <circle cx="138" cy="100" r="20" fill="#a62822"/>
+                        <circle cx="138" cy="100" r="11" fill="#c93e35"/>
+                    </g>
+                    <g>
+                        <circle cx="120" cy="86" r="21" fill="#c93a31"/>
+                        <circle cx="120" cy="86" r="12" fill="#e85d54"/>
+                        <circle cx="120" cy="86" r="5" fill="#f5857d"/>
+                    </g>
+
+                    <!-- Papel kraft frontal envolviendo -->
+                    <polygon points="120,218 60,96 120,126 180,96" fill="#d9b38c"/>
+                    <polygon points="120,218 76,104 120,130" fill="#cca278"/>
+                    <!-- Lazo crema/rosa -->
+                    <path d="M120 158 C94 140, 80 166, 108 164 Z" fill="#f2d6d0"/>
+                    <path d="M120 158 C146 140, 160 166, 132 164 Z" fill="#e8c3bc"/>
+                    <path d="M115 164 L98 202 L108 198 L120 164 Z" fill="#e8c3bc"/>
+                    <path d="M125 164 L142 202 L132 198 L120 164 Z" fill="#d9b2ab"/>
+                    <rect x="110" y="152" width="20" height="14" rx="5" fill="#faeae6"/>
+                </svg>
+            </div>
+
+            <p class="font-serif-elegant text-sm sm:text-base text-[#f7eedf]/90 leading-relaxed mb-8 px-4">
+                Es un detalle virtual, pero con todo mi amor. Mientras puedo entregarte un ramo real, que estas flores te recuerden lo mucho que te quiero y lo especial que eres.
+            </p>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="goToSlide(2)" class="btn-nav">← Volver a regalos</button>
+                <button onclick="goToSlide(6)" class="btn-nav">Siguiente →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 6: CANCIÓN DE NAVIDAD (SPOTIFY)
+         ========================================== -->
+    <section id="slide-6" class="slide">
+        <div class="text-center max-w-lg mx-auto w-full px-2">
+            <!-- Título en dos líneas -->
+            <div class="mb-7">
+                <h2 class="font-serif-elegant text-2xl sm:text-4xl tracking-[0.22em] text-[#e5c387] font-semibold leading-tight">
+                    CHRISTMAS
+                </h2>
+                <p class="font-script text-3xl sm:text-5xl text-[#f7eedf] -mt-2">
+                    song for you
+                </p>
+            </div>
+
+            <!-- Marco crema con reproductor de Spotify, lazo y disco de vinilo girando -->
+            <div class="relative mx-auto max-w-md mb-8">
+                <!-- Disco de vinilo girando detrás en la esquina inferior izquierda -->
+                <div class="hidden sm:block absolute -bottom-8 -left-12 w-28 h-28 z-0 vinyl-spinning drop-shadow-xl">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <circle cx="60" cy="60" r="58" fill="#181818" stroke="#333" stroke-width="2"/>
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="#2c2c2c" stroke-width="1"/>
+                        <circle cx="60" cy="60" r="36" fill="none" stroke="#2c2c2c" stroke-width="1"/>
+                        <circle cx="60" cy="60" r="22" fill="#b5332a"/>
+                        <circle cx="60" cy="60" r="6" fill="#f7eedf"/>
+                        <!-- Brillo del vinilo -->
+                        <path d="M25 35 A45 45 0 0 1 55 18" stroke="rgba(255,255,255,0.18)" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- Marco blanco/crema -->
+                <div class="relative bg-[#f7eedf] p-3 sm:p-4 rounded-2xl shadow-2xl z-10 border-2 border-[#e5c387]/50">
+                    <!-- Lazo decorativo esquina superior derecha -->
+                    <svg class="absolute -top-6 -right-5 w-14 h-14 z-20 drop-shadow-md" viewBox="0 0 80 80" fill="none">
+                        <path d="M40 40 C22 15, 5 25, 18 42 C24 50, 35 45, 40 40 Z" fill="#c9a05d"/>
+                        <path d="M40 40 C58 15, 75 25, 62 42 C56 50, 45 45, 40 40 Z" fill="#b38846"/>
+                        <circle cx="40" cy="40" r="6" fill="#f3dfb8"/>
+                    </svg>
+
+                    <!-- Reproductor oficial de Spotify: Snowman - Sia -->
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7uoFMmxln0GPXQ0AcCBXRq?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Botón para abrir directamente en la app de Spotify -->
+            <a href="https://open.spotify.com/track/7uoFMmxln0GPXQ0AcCBXRq?si=MXPdheOCT2aHeiTc4uTwpA&utm_source=copy-link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#1DB954] hover:bg-[#1ed760] text-white font-sans-clean text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg transition-transform hover:scale-105 mb-5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                Abrir "Snowman" en Spotify
+            </a>
+
+            <p class="font-serif-elegant text-sm sm:text-base text-[#f7eedf]/90 leading-relaxed mb-7 px-3">
+                Si pudiera pedir un solo regalo esta Navidad, serías tú. No necesito regalos lujosos, solo tenerte a mi lado.
+            </p>
+
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="goToSlide(2)" class="btn-nav">← Regalos</button>
+                <button onclick="goToSlide(7)" class="btn-nav">Siguiente (Sorpresa final) →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 7: ÁRBOL DE NAVIDAD DE FOTOS (FINAL)
+         ========================================== -->
+    <section id="slide-7" class="slide">
+        <div class="text-center max-w-2xl mx-auto w-full flex flex-col items-center">
+            <!-- Estrella dorada brillante -->
+            <div class="tree-star mb-1">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12" viewBox="0 0 60 60" fill="none">
+                    <polygon points="30,3 37,21 56,22 41,34 46,53 30,42 14,53 19,34 4,22 23,21" fill="#f3dfb8"/>
+                </svg>
+            </div>
+
+            <!-- Pirámide de Polaroids formando un árbol de Navidad -->
+            <div id="photo-tree" class="flex flex-col items-center gap-1.5 sm:gap-2 mb-5">
+                <!-- Fila 1 (1 foto) -->
+                <div class="flex justify-center gap-1.5 sm:gap-2">
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform -rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/8f3426/f7eedf?text=♥" alt="Foto">
+                    </div>
+                </div>
+                <!-- Fila 2 (2 fotos) -->
+                <div class="flex justify-center gap-1.5 sm:gap-2">
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/6b3822/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform -rotate-3">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/a84131/f7eedf?text=♥" alt="Foto">
+                    </div>
+                </div>
+                <!-- Fila 3 (3 fotos) -->
+                <div class="flex justify-center gap-1.5 sm:gap-2">
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform -rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/5c331d/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform rotate-1">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/8c3225/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform rotate-3">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/753e25/f7eedf?text=♥" alt="Foto">
+                    </div>
+                </div>
+                <!-- Fila 4 (4 fotos) -->
+                <div class="flex justify-center gap-1.5 sm:gap-2">
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/9e3b2c/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform -rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/633520/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform rotate-3">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/85442b/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-12 h-14 sm:w-14 sm:h-16 transform -rotate-1">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/572c18/f7eedf?text=♥" alt="Foto">
+                    </div>
+                </div>
+                <!-- Fila 5 (5 fotos) -->
+                <div class="flex justify-center gap-1.5 sm:gap-2">
+                    <div class="tree-polaroid w-11 h-13 sm:w-14 sm:h-16 transform -rotate-3">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/7a3520/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-11 h-13 sm:w-14 sm:h-16 transform rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/b5332a/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-11 h-13 sm:w-14 sm:h-16 transform -rotate-1">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/6b3822/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-11 h-13 sm:w-14 sm:h-16 transform rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/963928/f7eedf?text=♥" alt="Foto">
+                    </div>
+                    <div class="tree-polaroid w-11 h-13 sm:w-14 sm:h-16 transform -rotate-2">
+                        <img class="tree-img w-full h-full object-cover" src="https://placehold.co/100x100/5c331d/f7eedf?text=♥" alt="Foto">
+                    </div>
+                </div>
+                <!-- Tronco -->
+                <div class="w-8 h-6 bg-[#3a1f10] rounded-b-sm shadow-inner border border-[#e5c387]/20"></div>
+            </div>
+
+            <h2 class="font-serif-elegant text-3xl sm:text-5xl text-[#e5c387] tracking-wide mb-6 drop-shadow-md">
+                Merry Christmas, Love!
+            </h2>
+
+            <button onclick="goToSlide(1)" class="btn-nav">↺ Volver al inicio</button>
+        </div>
+    </section>
+
+    <!-- Barra de progreso inferior -->
+    <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <!-- ==========================================
+         LÓGICA JAVASCRIPT (NAVEGACIÓN, NIEVE Y FOTOS)
+         ========================================== -->
+    <script>
+        const totalSlides = 7;
+        let currentSlide = 1;
+
+        /**
+         * Navega suavemente a la pantalla indicada.
+         */
+        function goToSlide(slideNumber) {
+            if (slideNumber < 1 || slideNumber > totalSlides) return;
+
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            const targetSlide = document.getElementById(`slide-${slideNumber}`);
+            if (targetSlide) {
+                targetSlide.classList.add('active');
+                targetSlide.scrollTop = 0;
+            }
+
+            currentSlide = slideNumber;
+            const progressPercentage = (slideNumber / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = `${progressPercentage}%`;
+        }
+
+        /* ==========================================
+           LÓGICA DE VOLTEO 3D DE LAS HOJAS DE LA CARTA
+           ========================================== */
+        const totalLetterPages = 6;
+        let currentLetterPage = 1;
+
+        function updateLetterUI() {
+            const indicator = document.getElementById('letterPageIndicator');
+            const prevBtn = document.getElementById('prevPageBtn');
+            const nextBtn = document.getElementById('nextPageBtn');
+
+            if (indicator) indicator.textContent = `${currentLetterPage} / ${totalLetterPages}`;
+            if (prevBtn) prevBtn.disabled = currentLetterPage === 1;
+            if (nextBtn) nextBtn.disabled = currentLetterPage === totalLetterPages;
+        }
+
+        function nextLetterPage() {
+            if (currentLetterPage >= totalLetterPages) return;
+            const sheet = document.querySelector(`.letter-sheet[data-page="${currentLetterPage}"]`);
+            if (sheet) {
+                sheet.classList.add('flipped');
+                currentLetterPage++;
+                updateLetterUI();
+            }
+        }
+
+        function prevLetterPage() {
+            if (currentLetterPage <= 1) return;
+            currentLetterPage--;
+            const sheet = document.querySelector(`.letter-sheet[data-page="${currentLetterPage}"]`);
+            if (sheet) {
+                sheet.classList.remove('flipped');
+                updateLetterUI();
+            }
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.color}, ${p.opacity})`;
+                ctx.fill();
+
+                p.y += p.speedY;
+                p.x += p.speedX;
+
+                if (p.y > canvas.height) {
+                    p.y = -5;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x > canvas.width) p.x = 0;
+                if (p.x < 0) p.x = canvas.width;
+            });
+
+            requestAnimationFrame(animateSnow);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+        });
+
+        window.onload = function () {
+            resizeCanvas();
+            createParticles();
+            animateSnow();
+        };
+    </script>
+</body>
+</html>
